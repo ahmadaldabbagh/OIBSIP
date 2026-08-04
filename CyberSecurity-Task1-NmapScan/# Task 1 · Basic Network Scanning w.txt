@@ -1,0 +1,61 @@
+# Task 1 · Basic Network Scanning with Nmap
+
+**Track:** Cyber Security (Beginner Level)
+**Intern:** Ahmad [Last Name]
+**Tools:** Nmap 7.99, Kali Linux VM (VirtualBox)
+
+## Objective
+Perform a network scan on a local VM to identify open ports and running services,
+then analyze the security implications of each finding.
+
+## What is Nmap?
+Nmap (Network Mapper) is an open-source tool used to discover hosts and services
+on a network by sending packets and analyzing responses. It's a core reconnaissance
+tool used in both offensive security (pentesting) and defensive security (auditing
+your own attack surface).
+
+## Why Network Scanning Matters
+Every open port is a potential entry point. Scanning your own systems regularly
+lets you catch unnecessary exposed services before an attacker does — this is
+standard practice in vulnerability management.
+
+## ⚠️ Ethical Use
+This scan was performed only against a local VM I own and control (192.168.209.128).
+Nmap must never be run against systems without explicit authorization.
+
+## Installation
+```bash
+sudo apt update
+sudo apt install nmap -y
+```
+
+## Scans Performed
+
+### 1. Basic scan
+
+nmap 192.168.209.128
+Result: Port 22/tcp open (ssh)
+
+### 2. Service version scan
+nmap -sV 192.168.209.128
+Result: Confirms SSH service running on port 22
+
+### 3. OS detection scan
+sudo nmap -O 192.168.209.128
+Result: Detected as Linux (kernel range 2.6–6.2), consistent with the Kali VM
+
+## Findings
+
+| Port | Service | What it does | Security Risk | Recommendation |
+|------|---------|---------------|----------------|-----------------|
+| 22/tcp | SSH (OpenSSH) | Remote command-line access to the machine | Yes — common brute-force target if exposed with weak/default passwords | Restrict to key-based auth, disable password login, limit access via firewall to trusted IPs |
+
+## Files in this repo
+- `README.md` — this file
+- `nmap_basic_scan.txt` — basic scan output
+- `nmap_service_scan.txt` — service version scan output
+- `nmap_os_scan.txt` — OS detection scan output
+- `screenshots/` — terminal captures
+
+## Demo Video
+[Link to LinkedIn post]
